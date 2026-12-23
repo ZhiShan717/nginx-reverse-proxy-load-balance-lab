@@ -1,0 +1,8 @@
+﻿=== docker network nginx-proxy-lb-lab-20261223-net ===
+nginx-proxy-lb-nginx 172.30.250.10/24 nginx-proxy-lb-backend-a 172.30.250.11/24 nginx-proxy-lb-backend-b 172.30.250.12/24 
+
+=== one-off controlled client container ===
+nginx-proxy-lb-client-check 172.30.250.50/24 (docker run --rm --ip 172.30.250.50)
+
+=== final client response ===
+{"instancePort":8080,"realClientIp":"172.30.250.50","remoteAddr":"172.30.250.10","xForwardedFor":"172.30.250.50","xForwardedProto":"https","requestUri":"/api/whoami","observedAt":"2026-12-23T02:30:50.926447136Z"}

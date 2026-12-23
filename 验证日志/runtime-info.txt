@@ -1,0 +1,23 @@
+﻿=== OS / kernel (WSL2) ===
+Ubuntu 26.04 LTS
+kernel 6.18.33.2-microsoft-standard-WSL2
+
+=== Docker ===
+Docker Engine 29.1.3
+Docker Compose 2.40.3+ds1-0ubuntu1
+
+=== Runtime versions ===
+Java: OpenJDK "21.0.13.1" 2026-11-17
+Maven: Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)
+Node.js: v24.22.0
+npm: 11.19.1
+Nginx: nginx/1.31.11 (HTTP response Server header; cgr.dev/chainguard/nginx digest sha256:13fd3ad1723f630cf26fa617f87a690cd0e89d097b7bdf035dc3501d48c0906b)
+
+=== Docker images used ===
+nginx-proxy-lb-backend:20261223 id=sha256:c85174366e2fbbe26fc6b5e1712e0f3a843c790865b25f4aaf9b48586f45212e size=153224097
+nginx runtime image id sha256:13fd3ad1723f630cf26fa617f87a690cd0e89d097b7bdf035dc3501d48c0906b
+
+=== Container status ===
+nginx-proxy-lb-nginx | 13fd3ad1723f | Up 46 seconds | 127.0.0.1:18088->8080/tcp, 127.0.0.1:18443->8443/tcp
+nginx-proxy-lb-backend-a | nginx-proxy-lb-backend:20261223 | Up 8 minutes (healthy) | 127.0.0.1:8080->8080/tcp, 8081/tcp
+nginx-proxy-lb-backend-b | nginx-proxy-lb-backend:20261223 | Up 8 minutes (healthy) | 8080/tcp, 127.0.0.1:8081->8081/tcp

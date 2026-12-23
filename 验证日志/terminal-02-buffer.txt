@@ -1,0 +1,9 @@
+Nginx container IP = 172.30.250.10    controlled client container IP = 172.30.250.50
+--- backend-a: request from controlled client (.50) ---
+WHOAMI instancePort=8080 realClientIp=172.30.250.50 remoteAddr=172.30.250.10
+--- backend-a: last browser request ---
+WHOAMI instancePort=8080 realClientIp=172.30.250.1 remoteAddr=172.30.250.10
+--- backend-b: last browser request ---
+WHOAMI instancePort=8081 realClientIp=172.30.250.1 remoteAddr=172.30.250.10
+(key fields shown; full raw WHOAMI lines are saved in 验证日志/backend-whoami.log)
+PS C:\\Users\\34639>

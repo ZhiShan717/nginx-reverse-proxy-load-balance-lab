@@ -1,0 +1,788 @@
+{
+  "phase": "final",
+  "startedAt": "2026-12-23T10:36:30+08:00",
+  "status": "passed",
+  "nginxIp": "172.30.250.10",
+  "finishedAt": "2026-12-23T10:36:30+08:00",
+  "passedChecks": 9,
+  "failedChecks": 0,
+  "checks": [
+    {
+      "name": "题二：HTTP 访问返回 301，并跳转到 HTTPS 的同一路径（保留查询串）",
+      "passed": true,
+      "detail": "status=301 Location=https://127.0.0.1:18443/topology?from=http"
+    },
+    {
+      "name": "题二：HTTPS 首页 200，自签证书下返回 Vue index.html",
+      "passed": true,
+      "detail": "status=200 bytes=647 server=nginx/1.31.11"
+    },
+    {
+      "name": "最终：HTTPS 下 /topology 经 try_files 回退到同一 index.html",
+      "passed": true,
+      "detail": "status=200 sameHash=True"
+    },
+    {
+      "name": "题二 gzip：HTTPS 静态 JS 返回 Content-Encoding: gzip + Vary: Accept-Encoding，解压后与原文一致",
+      "passed": true,
+      "detail": "identity=105388 gzip=39829 → 62.2% smaller"
+    },
+    {
+      "name": "题二 gzip：HTTPS 静态 CSS 也以 gzip 返回，解压后与原文一致",
+      "passed": true,
+      "detail": "identity=17664 gzip=4678"
+    },
+    {
+      "name": "最终：HTTPS 下的 /api/ 仍使用 upstream 轮询，8 次在 8080/8081 间逐次交替",
+      "passed": true,
+      "detail": "8080 → 8081 → 8080 → 8081 → 8080 → 8081 → 8080 → 8081"
+    },
+    {
+      "name": "最终：HTTPS API 的 JSON 响应被 gzip 压缩（Content-Encoding: gzip），解码可用",
+      "passed": true,
+      "detail": "gzip=171 identity=210 header=gzip"
+    },
+    {
+      "name": "最终：每个 HTTPS API 响应仍带正确代理头（X-Forwarded-Proto=https），IP 头不等于 Nginx IP",
+      "passed": true,
+      "detail": "realClientIp=172.30.250.1 remoteAddr=172.30.250.10 proto=https"
+    },
+    {
+      "name": "最终：API gzip 响应带 Vary: Accept-Encoding",
+      "passed": true,
+      "detail": "Vary=Accept-Encoding"
+    }
+  ],
+  "requests": [
+    {
+      "seq": 1,
+      "group": "final-http-redirect",
+      "scheme": "http",
+      "port": 18088,
+      "path": "/topology?from=http",
+      "status": 301,
+      "reason": "Moved Permanently",
+      "contentType": "text/html",
+      "headers": [
+        [
+          "Server",
+          "nginx/1.31.11"
+        ],
+        [
+          "Date",
+          "Wed, 23 Dec 2026 02:36:30 GMT"
+        ],
+        [
+          "Content-Type",
+          "text/html"
+        ],
+        [
+          "Content-Length",
+          "170"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ],
+        [
+          "Location",
+          "https://127.0.0.1:18443/topology?from=http"
+        ]
+      ],
+      "rawBodyBytes": 170,
+      "rawBodySha256": "fc5ecbac01487c4e15a63d0e1c9ca240e1b47c580cd59a988cf1c65b149ec1ac",
+      "decodedBodyBytes": 170,
+      "decodedBodySha256": "fc5ecbac01487c4e15a63d0e1c9ca240e1b47c580cd59a988cf1c65b149ec1ac",
+      "gzipDecoded": false,
+      "decodedText": "<html>\r\n<head><title>301 Moved Permanently</title></head>\r\n<body>\r\n<center><h1>301 Moved Permanently</h1></center>\r\n<hr><center>nginx/1.31.11</center>\r\n</body>\r\n</html>\r\n"
+    },
+    {
+      "seq": 2,
+      "group": "final-https-home",
+      "scheme": "https",
+      "port": 18443,
+      "path": "/",
+      "status": 200,
+      "reason": "OK",
+      "contentType": "text/html",
+      "headers": [
+        [
+          "Server",
+          "nginx/1.31.11"
+        ],
+        [
+          "Date",
+          "Wed, 23 Dec 2026 02:36:30 GMT"
+        ],
+        [
+          "Content-Type",
+          "text/html"
+        ],
+        [
+          "Content-Length",
+          "647"
+        ],
+        [
+          "Last-Modified",
+          "Wed, 23 Dec 2026 02:25:17 GMT"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ],
+        [
+          "Vary",
+          "Accept-Encoding"
+        ],
+        [
+          "ETag",
+          "\"6b2b310d-287\""
+        ],
+        [
+          "Accept-Ranges",
+          "bytes"
+        ]
+      ],
+      "rawBodyBytes": 647,
+      "rawBodySha256": "79a3ccea434b10a27c0a89b0a799fe7b7e46eb895163aa8a543fbec788fd2a1a",
+      "decodedBodyBytes": 647,
+      "decodedBodySha256": "79a3ccea434b10a27c0a89b0a799fe7b7e46eb895163aa8a543fbec788fd2a1a",
+      "gzipDecoded": false,
+      "decodedText": "<!doctype html>\n<html lang=\"zh-CN\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <meta\n      name=\"description\"\n      content=\"Nginx 反向代理、真实客户端 IP、upstream 轮询、gzip 与 HTTPS 跳转观测台\"\n    />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <title>Nginx 观测台 · 反向代理与负载均衡</title>\n    <script type=\"module\" crossorigin src=\"/assets/index-BL16GPJt.js\"></script>\n    <link rel=\"stylesheet\" crossorigin href=\"/assets/index-D6G7rHMq.css\">\n  </head>\n  <body>\n    <div id=\"app\"></div>\n  </body>\n</html>\n"
+    },
+    {
+      "seq": 3,
+      "group": "final-https-try-files",
+      "scheme": "https",
+      "port": 18443,
+      "path": "/topology",
+      "status": 200,
+      "reason": "OK",
+      "contentType": "text/html",
+      "headers": [
+        [
+          "Server",
+          "nginx/1.31.11"
+        ],
+        [
+          "Date",
+          "Wed, 23 Dec 2026 02:36:30 GMT"
+        ],
+        [
+          "Content-Type",
+          "text/html"
+        ],
+        [
+          "Content-Length",
+          "647"
+        ],
+        [
+          "Last-Modified",
+          "Wed, 23 Dec 2026 02:25:17 GMT"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ],
+        [
+          "Vary",
+          "Accept-Encoding"
+        ],
+        [
+          "ETag",
+          "\"6b2b310d-287\""
+        ],
+        [
+          "Accept-Ranges",
+          "bytes"
+        ]
+      ],
+      "rawBodyBytes": 647,
+      "rawBodySha256": "79a3ccea434b10a27c0a89b0a799fe7b7e46eb895163aa8a543fbec788fd2a1a",
+      "decodedBodyBytes": 647,
+      "decodedBodySha256": "79a3ccea434b10a27c0a89b0a799fe7b7e46eb895163aa8a543fbec788fd2a1a",
+      "gzipDecoded": false,
+      "decodedText": "<!doctype html>\n<html lang=\"zh-CN\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <meta\n      name=\"description\"\n      content=\"Nginx 反向代理、真实客户端 IP、upstream 轮询、gzip 与 HTTPS 跳转观测台\"\n    />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <title>Nginx 观测台 · 反向代理与负载均衡</title>\n    <script type=\"module\" crossorigin src=\"/assets/index-BL16GPJt.js\"></script>\n    <link rel=\"stylesheet\" crossorigin href=\"/assets/index-D6G7rHMq.css\">\n  </head>\n  <body>\n    <div id=\"app\"></div>\n  </body>\n</html>\n"
+    },
+    {
+      "seq": 4,
+      "group": "final-js-identity",
+      "scheme": "https",
+      "port": 18443,
+      "path": "/assets/index-BL16GPJt.js",
+      "status": 200,
+      "reason": "OK",
+      "contentType": "application/javascript",
+      "headers": [
+        [
+          "Server",
+          "nginx/1.31.11"
+        ],
+        [
+          "Date",
+          "Wed, 23 Dec 2026 02:36:30 GMT"
+        ],
+        [
+          "Content-Type",
+          "application/javascript"
+        ],
+        [
+          "Content-Length",
+          "105388"
+        ],
+        [
+          "Last-Modified",
+          "Wed, 23 Dec 2026 02:25:17 GMT"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ],
+        [
+          "Vary",
+          "Accept-Encoding"
+        ],
+        [
+          "ETag",
+          "\"6b2b310d-19bac\""
+        ],
+        [
+          "Accept-Ranges",
+          "bytes"
+        ]
+      ],
+      "rawBodyBytes": 105388,
+      "rawBodySha256": "b377becf48591065b10d312555f4d9c814b46fdd3738d8121f015197cecd313a",
+      "decodedBodyBytes": 105388,
+      "decodedBodySha256": "b377becf48591065b10d312555f4d9c814b46fdd3738d8121f015197cecd313a",
+      "gzipDecoded": false
+    },
+    {
+      "seq": 5,
+      "group": "final-js-gzip",
+      "scheme": "https",
+      "port": 18443,
+      "path": "/assets/index-BL16GPJt.js",
+      "status": 200,
+      "reason": "OK",
+      "contentType": "application/javascript",
+      "headers": [
+        [
+          "Server",
+          "nginx/1.31.11"
+        ],
+        [
+          "Date",
+          "Wed, 23 Dec 2026 02:36:30 GMT"
+        ],
+        [
+          "Content-Type",
+          "application/javascript"
+        ],
+        [
+          "Last-Modified",
+          "Wed, 23 Dec 2026 02:25:17 GMT"
+        ],
+        [
+          "Transfer-Encoding",
+          "chunked"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ],
+        [
+          "Vary",
+          "Accept-Encoding"
+        ],
+        [
+          "ETag",
+          "W/\"6b2b310d-19bac\""
+        ],
+        [
+          "Content-Encoding",
+          "gzip"
+        ]
+      ],
+      "rawBodyBytes": 39829,
+      "rawBodySha256": "ab52183466d9846856f230535878ca62670179d042209799b88e06a6ef803de0",
+      "decodedBodyBytes": 105388,
+      "decodedBodySha256": "b377becf48591065b10d312555f4d9c814b46fdd3738d8121f015197cecd313a",
+      "gzipDecoded": true
+    },
+    {
+      "seq": 6,
+      "group": "final-css-identity",
+      "scheme": "https",
+      "port": 18443,
+      "path": "/assets/index-D6G7rHMq.css",
+      "status": 200,
+      "reason": "OK",
+      "contentType": "text/css",
+      "headers": [
+        [
+          "Server",
+          "nginx/1.31.11"
+        ],
+        [
+          "Date",
+          "Wed, 23 Dec 2026 02:36:30 GMT"
+        ],
+        [
+          "Content-Type",
+          "text/css"
+        ],
+        [
+          "Content-Length",
+          "17664"
+        ],
+        [
+          "Last-Modified",
+          "Wed, 23 Dec 2026 02:25:17 GMT"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ],
+        [
+          "Vary",
+          "Accept-Encoding"
+        ],
+        [
+          "ETag",
+          "\"6b2b310d-4500\""
+        ],
+        [
+          "Accept-Ranges",
+          "bytes"
+        ]
+      ],
+      "rawBodyBytes": 17664,
+      "rawBodySha256": "f4fe3f1a9431b0f2f165cf29874e8d626ed4fbde623cbe8b51f248c711a3f263",
+      "decodedBodyBytes": 17664,
+      "decodedBodySha256": "f4fe3f1a9431b0f2f165cf29874e8d626ed4fbde623cbe8b51f248c711a3f263",
+      "gzipDecoded": false
+    },
+    {
+      "seq": 7,
+      "group": "final-css-gzip",
+      "scheme": "https",
+      "port": 18443,
+      "path": "/assets/index-D6G7rHMq.css",
+      "status": 200,
+      "reason": "OK",
+      "contentType": "text/css",
+      "headers": [
+        [
+          "Server",
+          "nginx/1.31.11"
+        ],
+        [
+          "Date",
+          "Wed, 23 Dec 2026 02:36:30 GMT"
+        ],
+        [
+          "Content-Type",
+          "text/css"
+        ],
+        [
+          "Last-Modified",
+          "Wed, 23 Dec 2026 02:25:17 GMT"
+        ],
+        [
+          "Transfer-Encoding",
+          "chunked"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ],
+        [
+          "Vary",
+          "Accept-Encoding"
+        ],
+        [
+          "ETag",
+          "W/\"6b2b310d-4500\""
+        ],
+        [
+          "Content-Encoding",
+          "gzip"
+        ]
+      ],
+      "rawBodyBytes": 4678,
+      "rawBodySha256": "64840a289d2381632ec5850d49e1535b22aadfaa0973b621a2349e96aa389104",
+      "decodedBodyBytes": 17664,
+      "decodedBodySha256": "f4fe3f1a9431b0f2f165cf29874e8d626ed4fbde623cbe8b51f248c711a3f263",
+      "gzipDecoded": true
+    },
+    {
+      "seq": 8,
+      "group": "final-api-round-robin-gzip",
+      "scheme": "https",
+      "port": 18443,
+      "path": "/api/whoami?n=1",
+      "status": 200,
+      "reason": "",
+      "contentType": "application/json",
+      "headers": [
+        [
+          "Server",
+          "nginx/1.31.11"
+        ],
+        [
+          "Date",
+          "Wed, 23 Dec 2026 02:36:30 GMT"
+        ],
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Transfer-Encoding",
+          "chunked"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ],
+        [
+          "Vary",
+          "Accept-Encoding"
+        ],
+        [
+          "Content-Encoding",
+          "gzip"
+        ]
+      ],
+      "rawBodyBytes": 171,
+      "rawBodySha256": "8a3311dc5434138e8e28403251b597f80e959963a286922152ec9f45cdfbba1d",
+      "decodedBodyBytes": 210,
+      "decodedBodySha256": "40c4104db7016ab1f96e9327d6e45536b367e8dc1d9fbe5fecc62b8201d74280",
+      "gzipDecoded": true,
+      "decodedText": "{\"instancePort\":8080,\"realClientIp\":\"172.30.250.1\",\"remoteAddr\":\"172.30.250.10\",\"xForwardedFor\":\"172.30.250.1\",\"xForwardedProto\":\"https\",\"requestUri\":\"/api/whoami\",\"observedAt\":\"2026-12-23T02:36:30.818701435Z\"}"
+    },
+    {
+      "seq": 9,
+      "group": "final-api-round-robin-gzip",
+      "scheme": "https",
+      "port": 18443,
+      "path": "/api/whoami?n=2",
+      "status": 200,
+      "reason": "",
+      "contentType": "application/json",
+      "headers": [
+        [
+          "Server",
+          "nginx/1.31.11"
+        ],
+        [
+          "Date",
+          "Wed, 23 Dec 2026 02:36:30 GMT"
+        ],
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Transfer-Encoding",
+          "chunked"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ],
+        [
+          "Vary",
+          "Accept-Encoding"
+        ],
+        [
+          "Content-Encoding",
+          "gzip"
+        ]
+      ],
+      "rawBodyBytes": 171,
+      "rawBodySha256": "cd89f9b8dde1d45a4c6d71ca8343144e2d04c901208db28175395267ede29890",
+      "decodedBodyBytes": 210,
+      "decodedBodySha256": "42883456a4b7b38e0f8205ee8b93806ae9c8771f9927e93699f643ef93766b24",
+      "gzipDecoded": true,
+      "decodedText": "{\"instancePort\":8081,\"realClientIp\":\"172.30.250.1\",\"remoteAddr\":\"172.30.250.10\",\"xForwardedFor\":\"172.30.250.1\",\"xForwardedProto\":\"https\",\"requestUri\":\"/api/whoami\",\"observedAt\":\"2026-12-23T02:36:30.828258169Z\"}"
+    },
+    {
+      "seq": 10,
+      "group": "final-api-round-robin-gzip",
+      "scheme": "https",
+      "port": 18443,
+      "path": "/api/whoami?n=3",
+      "status": 200,
+      "reason": "",
+      "contentType": "application/json",
+      "headers": [
+        [
+          "Server",
+          "nginx/1.31.11"
+        ],
+        [
+          "Date",
+          "Wed, 23 Dec 2026 02:36:30 GMT"
+        ],
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Transfer-Encoding",
+          "chunked"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ],
+        [
+          "Vary",
+          "Accept-Encoding"
+        ],
+        [
+          "Content-Encoding",
+          "gzip"
+        ]
+      ],
+      "rawBodyBytes": 170,
+      "rawBodySha256": "cef5ba06bdaf37705c4bb656d2f4185a02f6ff268fecd69a3cd37258ffda7cf7",
+      "decodedBodyBytes": 210,
+      "decodedBodySha256": "e91479021863c7a28e523817d1ec86cce713c39e6cf8f7b343bde063172c4ddf",
+      "gzipDecoded": true,
+      "decodedText": "{\"instancePort\":8080,\"realClientIp\":\"172.30.250.1\",\"remoteAddr\":\"172.30.250.10\",\"xForwardedFor\":\"172.30.250.1\",\"xForwardedProto\":\"https\",\"requestUri\":\"/api/whoami\",\"observedAt\":\"2026-12-23T02:36:30.836234432Z\"}"
+    },
+    {
+      "seq": 11,
+      "group": "final-api-round-robin-gzip",
+      "scheme": "https",
+      "port": 18443,
+      "path": "/api/whoami?n=4",
+      "status": 200,
+      "reason": "",
+      "contentType": "application/json",
+      "headers": [
+        [
+          "Server",
+          "nginx/1.31.11"
+        ],
+        [
+          "Date",
+          "Wed, 23 Dec 2026 02:36:30 GMT"
+        ],
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Transfer-Encoding",
+          "chunked"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ],
+        [
+          "Vary",
+          "Accept-Encoding"
+        ],
+        [
+          "Content-Encoding",
+          "gzip"
+        ]
+      ],
+      "rawBodyBytes": 171,
+      "rawBodySha256": "e29e557a9144f17d34e067765312c0b66fa03e2d1bb1915c6d18a6e83db66613",
+      "decodedBodyBytes": 210,
+      "decodedBodySha256": "72951eadd5baacc30c0ff6d90d84d3f2e7bea0b555589c39bebbc2facc6eb187",
+      "gzipDecoded": true,
+      "decodedText": "{\"instancePort\":8081,\"realClientIp\":\"172.30.250.1\",\"remoteAddr\":\"172.30.250.10\",\"xForwardedFor\":\"172.30.250.1\",\"xForwardedProto\":\"https\",\"requestUri\":\"/api/whoami\",\"observedAt\":\"2026-12-23T02:36:30.845737036Z\"}"
+    },
+    {
+      "seq": 12,
+      "group": "final-api-round-robin-gzip",
+      "scheme": "https",
+      "port": 18443,
+      "path": "/api/whoami?n=5",
+      "status": 200,
+      "reason": "",
+      "contentType": "application/json",
+      "headers": [
+        [
+          "Server",
+          "nginx/1.31.11"
+        ],
+        [
+          "Date",
+          "Wed, 23 Dec 2026 02:36:30 GMT"
+        ],
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Transfer-Encoding",
+          "chunked"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ],
+        [
+          "Vary",
+          "Accept-Encoding"
+        ],
+        [
+          "Content-Encoding",
+          "gzip"
+        ]
+      ],
+      "rawBodyBytes": 170,
+      "rawBodySha256": "e063b1f83e685728f4f473b3a8e3733d989e1f198a70d13e0c2dae1935c7d50a",
+      "decodedBodyBytes": 210,
+      "decodedBodySha256": "328be5cfc934b2f07715e556314435198739689abdc4ddf5e6f781b7e0bb5d88",
+      "gzipDecoded": true,
+      "decodedText": "{\"instancePort\":8080,\"realClientIp\":\"172.30.250.1\",\"remoteAddr\":\"172.30.250.10\",\"xForwardedFor\":\"172.30.250.1\",\"xForwardedProto\":\"https\",\"requestUri\":\"/api/whoami\",\"observedAt\":\"2026-12-23T02:36:30.853152830Z\"}"
+    },
+    {
+      "seq": 13,
+      "group": "final-api-round-robin-gzip",
+      "scheme": "https",
+      "port": 18443,
+      "path": "/api/whoami?n=6",
+      "status": 200,
+      "reason": "",
+      "contentType": "application/json",
+      "headers": [
+        [
+          "Server",
+          "nginx/1.31.11"
+        ],
+        [
+          "Date",
+          "Wed, 23 Dec 2026 02:36:30 GMT"
+        ],
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Transfer-Encoding",
+          "chunked"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ],
+        [
+          "Vary",
+          "Accept-Encoding"
+        ],
+        [
+          "Content-Encoding",
+          "gzip"
+        ]
+      ],
+      "rawBodyBytes": 171,
+      "rawBodySha256": "9a2770464895306bf54e7c1b454e43d8bf708351de73e6ecf0f818c050a33886",
+      "decodedBodyBytes": 210,
+      "decodedBodySha256": "a146691d8bc1d4470e4c2a989eb6c3e8c20da02f832d80538b058e6c73fa18f4",
+      "gzipDecoded": true,
+      "decodedText": "{\"instancePort\":8081,\"realClientIp\":\"172.30.250.1\",\"remoteAddr\":\"172.30.250.10\",\"xForwardedFor\":\"172.30.250.1\",\"xForwardedProto\":\"https\",\"requestUri\":\"/api/whoami\",\"observedAt\":\"2026-12-23T02:36:30.860374024Z\"}"
+    },
+    {
+      "seq": 14,
+      "group": "final-api-round-robin-gzip",
+      "scheme": "https",
+      "port": 18443,
+      "path": "/api/whoami?n=7",
+      "status": 200,
+      "reason": "",
+      "contentType": "application/json",
+      "headers": [
+        [
+          "Server",
+          "nginx/1.31.11"
+        ],
+        [
+          "Date",
+          "Wed, 23 Dec 2026 02:36:30 GMT"
+        ],
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Transfer-Encoding",
+          "chunked"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ],
+        [
+          "Vary",
+          "Accept-Encoding"
+        ],
+        [
+          "Content-Encoding",
+          "gzip"
+        ]
+      ],
+      "rawBodyBytes": 172,
+      "rawBodySha256": "fa1ea4b41acc28a873efe4561e4cb6b42da592cd2632b7a85ae0643500ff6b58",
+      "decodedBodyBytes": 210,
+      "decodedBodySha256": "82f4c409dd57b2792812153459a47dbace95ccbe8e4174fc6bb5f3f722b4e73f",
+      "gzipDecoded": true,
+      "decodedText": "{\"instancePort\":8080,\"realClientIp\":\"172.30.250.1\",\"remoteAddr\":\"172.30.250.10\",\"xForwardedFor\":\"172.30.250.1\",\"xForwardedProto\":\"https\",\"requestUri\":\"/api/whoami\",\"observedAt\":\"2026-12-23T02:36:30.868497912Z\"}"
+    },
+    {
+      "seq": 15,
+      "group": "final-api-round-robin-gzip",
+      "scheme": "https",
+      "port": 18443,
+      "path": "/api/whoami?n=8",
+      "status": 200,
+      "reason": "",
+      "contentType": "application/json",
+      "headers": [
+        [
+          "Server",
+          "nginx/1.31.11"
+        ],
+        [
+          "Date",
+          "Wed, 23 Dec 2026 02:36:30 GMT"
+        ],
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Transfer-Encoding",
+          "chunked"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ],
+        [
+          "Vary",
+          "Accept-Encoding"
+        ],
+        [
+          "Content-Encoding",
+          "gzip"
+        ]
+      ],
+      "rawBodyBytes": 171,
+      "rawBodySha256": "017b358136e1bd5922ddaee4341e21c91bbeb64e91c4650df635fbba09214f39",
+      "decodedBodyBytes": 210,
+      "decodedBodySha256": "a79be58b3ebe3a4767f60f31a044ec78947c1d9fd95a45645ef461c9041ce6f8",
+      "gzipDecoded": true,
+      "decodedText": "{\"instancePort\":8081,\"realClientIp\":\"172.30.250.1\",\"remoteAddr\":\"172.30.250.10\",\"xForwardedFor\":\"172.30.250.1\",\"xForwardedProto\":\"https\",\"requestUri\":\"/api/whoami\",\"observedAt\":\"2026-12-23T02:36:30.876834211Z\"}"
+    }
+  ]
+}

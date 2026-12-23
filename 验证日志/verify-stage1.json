@@ -1,0 +1,211 @@
+{
+  "phase": "stage1",
+  "startedAt": "2026-12-23T10:29:55+08:00",
+  "status": "passed",
+  "nginxIp": "172.30.250.10",
+  "finishedAt": "2026-12-23T10:29:55+08:00",
+  "passedChecks": 6,
+  "failedChecks": 0,
+  "checks": [
+    {
+      "name": "题一：Nginx 的 / 返回 Vue 构建的 index.html（HTTP 200）",
+      "passed": true,
+      "detail": "status=200 bytes=647"
+    },
+    {
+      "name": "题一：try_files 将 /topology 回退到同一 index.html",
+      "passed": true,
+      "detail": "status=200 sameHash=True"
+    },
+    {
+      "name": "题一：/api/whoami 经 Nginx 到后端，返回 instancePort=8080 与 HTTP 200",
+      "passed": true,
+      "detail": "instancePort=8080"
+    },
+    {
+      "name": "题一：后端拿到的 realClientIp（X-Real-IP）存在，且不等于 remoteAddr（Nginx 容器 IP）",
+      "passed": true,
+      "detail": "realClientIp=172.30.250.1 remoteAddr=172.30.250.10 nginxIp=172.30.250.10"
+    },
+    {
+      "name": "题一：X-Forwarded-For 与 X-Forwarded-Proto 均由 proxy_set_header 传入",
+      "passed": true,
+      "detail": "X-Forwarded-For=172.30.250.1 X-Forwarded-Proto=http"
+    },
+    {
+      "name": "题一对照：直连后端 8080 时没有 X-Real-IP（realClientIp=null），remoteAddr 为直连来源",
+      "passed": true,
+      "detail": "realClientIp=None remoteAddr=172.30.250.1"
+    }
+  ],
+  "requests": [
+    {
+      "seq": 1,
+      "group": "stage1-home",
+      "scheme": "http",
+      "port": 18088,
+      "path": "/",
+      "status": 200,
+      "reason": "OK",
+      "contentType": "text/html",
+      "headers": [
+        [
+          "Server",
+          "nginx/1.31.11"
+        ],
+        [
+          "Date",
+          "Wed, 23 Dec 2026 02:29:55 GMT"
+        ],
+        [
+          "Content-Type",
+          "text/html"
+        ],
+        [
+          "Content-Length",
+          "647"
+        ],
+        [
+          "Last-Modified",
+          "Wed, 23 Dec 2026 02:25:17 GMT"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ],
+        [
+          "ETag",
+          "\"6b2b310d-287\""
+        ],
+        [
+          "Accept-Ranges",
+          "bytes"
+        ]
+      ],
+      "rawBodyBytes": 647,
+      "rawBodySha256": "79a3ccea434b10a27c0a89b0a799fe7b7e46eb895163aa8a543fbec788fd2a1a",
+      "decodedBodyBytes": 647,
+      "decodedBodySha256": "79a3ccea434b10a27c0a89b0a799fe7b7e46eb895163aa8a543fbec788fd2a1a",
+      "gzipDecoded": false,
+      "decodedText": "<!doctype html>\n<html lang=\"zh-CN\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <meta\n      name=\"description\"\n      content=\"Nginx 反向代理、真实客户端 IP、upstream 轮询、gzip 与 HTTPS 跳转观测台\"\n    />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <title>Nginx 观测台 · 反向代理与负载均衡</title>\n    <script type=\"module\" crossorigin src=\"/assets/index-BL16GPJt.js\"></script>\n    <link rel=\"stylesheet\" crossorigin href=\"/assets/index-D6G7rHMq.css\">\n  </head>\n  <body>\n    <div id=\"app\"></div>\n  </body>\n</html>\n"
+    },
+    {
+      "seq": 2,
+      "group": "stage1-try-files",
+      "scheme": "http",
+      "port": 18088,
+      "path": "/topology",
+      "status": 200,
+      "reason": "OK",
+      "contentType": "text/html",
+      "headers": [
+        [
+          "Server",
+          "nginx/1.31.11"
+        ],
+        [
+          "Date",
+          "Wed, 23 Dec 2026 02:29:55 GMT"
+        ],
+        [
+          "Content-Type",
+          "text/html"
+        ],
+        [
+          "Content-Length",
+          "647"
+        ],
+        [
+          "Last-Modified",
+          "Wed, 23 Dec 2026 02:25:17 GMT"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ],
+        [
+          "ETag",
+          "\"6b2b310d-287\""
+        ],
+        [
+          "Accept-Ranges",
+          "bytes"
+        ]
+      ],
+      "rawBodyBytes": 647,
+      "rawBodySha256": "79a3ccea434b10a27c0a89b0a799fe7b7e46eb895163aa8a543fbec788fd2a1a",
+      "decodedBodyBytes": 647,
+      "decodedBodySha256": "79a3ccea434b10a27c0a89b0a799fe7b7e46eb895163aa8a543fbec788fd2a1a",
+      "gzipDecoded": false,
+      "decodedText": "<!doctype html>\n<html lang=\"zh-CN\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <meta\n      name=\"description\"\n      content=\"Nginx 反向代理、真实客户端 IP、upstream 轮询、gzip 与 HTTPS 跳转观测台\"\n    />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <title>Nginx 观测台 · 反向代理与负载均衡</title>\n    <script type=\"module\" crossorigin src=\"/assets/index-BL16GPJt.js\"></script>\n    <link rel=\"stylesheet\" crossorigin href=\"/assets/index-D6G7rHMq.css\">\n  </head>\n  <body>\n    <div id=\"app\"></div>\n  </body>\n</html>\n"
+    },
+    {
+      "seq": 3,
+      "group": "stage1-whoami-via-nginx",
+      "scheme": "http",
+      "port": 18088,
+      "path": "/api/whoami",
+      "status": 200,
+      "reason": "",
+      "contentType": "application/json",
+      "headers": [
+        [
+          "Server",
+          "nginx/1.31.11"
+        ],
+        [
+          "Date",
+          "Wed, 23 Dec 2026 02:29:55 GMT"
+        ],
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Transfer-Encoding",
+          "chunked"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ]
+      ],
+      "rawBodyBytes": 209,
+      "rawBodySha256": "d4240af8dfdd76681cbaaf8a6537b98d8c5e2c60f4956d043906f2bc112efb24",
+      "decodedBodyBytes": 209,
+      "decodedBodySha256": "d4240af8dfdd76681cbaaf8a6537b98d8c5e2c60f4956d043906f2bc112efb24",
+      "gzipDecoded": false,
+      "decodedText": "{\"instancePort\":8080,\"realClientIp\":\"172.30.250.1\",\"remoteAddr\":\"172.30.250.10\",\"xForwardedFor\":\"172.30.250.1\",\"xForwardedProto\":\"http\",\"requestUri\":\"/api/whoami\",\"observedAt\":\"2026-12-23T02:29:55.486535236Z\"}"
+    },
+    {
+      "seq": 4,
+      "group": "stage1-direct-backend-a",
+      "scheme": "http",
+      "port": 8080,
+      "path": "/api/whoami",
+      "status": 200,
+      "reason": "",
+      "contentType": "application/json",
+      "headers": [
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Transfer-Encoding",
+          "chunked"
+        ],
+        [
+          "Date",
+          "Wed, 23 Dec 2026 02:29:55 GMT"
+        ]
+      ],
+      "rawBodyBytes": 186,
+      "rawBodySha256": "0885868d2964481bf0de4aae46dd88218c5ade656617952e902faef66bb22ccb",
+      "decodedBodyBytes": 186,
+      "decodedBodySha256": "0885868d2964481bf0de4aae46dd88218c5ade656617952e902faef66bb22ccb",
+      "gzipDecoded": false,
+      "decodedText": "{\"instancePort\":8080,\"realClientIp\":null,\"remoteAddr\":\"172.30.250.1\",\"xForwardedFor\":null,\"xForwardedProto\":null,\"requestUri\":\"/api/whoami\",\"observedAt\":\"2026-12-23T02:29:55.492041232Z\"}"
+    }
+  ]
+}

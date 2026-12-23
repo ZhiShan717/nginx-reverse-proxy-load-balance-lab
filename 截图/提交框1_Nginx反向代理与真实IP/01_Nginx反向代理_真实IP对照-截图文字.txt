@@ -1,0 +1,53 @@
+【来源】01_Nginx反向代理_真实IP对照.png
+说明：以下为截图中全部可见关键文字；为便于阅读将 DOM 的单行标签按页面区块合并（空格/换行重排，字段值不改写）。原始 innerText 见 验证日志/dom-home-initial.txt。
+
+Nginx 观测台
+REVERSE PROXY · LOAD BALANCE · TLS
+请求观测台　|　代理拓扑　|　验证指南
+当前入口　https://localhost:18443
+
+OBSERVE THE REQUEST PATH
+每个请求，落在哪台后端？
+浏览器只访问 Nginx 的同一个 HTTPS 入口： / 提供 Vue 静态资源， /api/ 按默认轮询交给 8080 / 8081。点一次按钮，查看真实客户端 IP、后端 TCP 对端与实例端口。
+try_files SPA　|　proxy_set_header　|　round-robin　|　gzip　|　HTTP → HTTPS
+看代理拓扑 ↗　　打开验证指南 →
+
+nginx.conf · 关键片段　final
+upstream backend_pool {
+  server backend-a:8080;
+  server backend-b:8081;
+}
+location /api/ {
+  proxy_pass http://backend_pool;
+  proxy_set_header X-Real-IP $remote_addr;
+  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+}
+HTTPS 终端 · HTTP 301 强制跳转 · gzip on
+
+LIVE BACKEND RESPONSE
+最近一次 GET /api/whoami　　HTTP 200
+instancePort：8080（Spring Boot 实例）
+realClientIp（X-Real-IP）：172.30.250.1
+　Nginx 通过 proxy_set_header 写入的客户端地址
+remoteAddr（TCP peer）：172.30.250.10
+　后端直接看到的连接对端：Nginx 容器 IP
+X-Forwarded-For：172.30.250.1　　X-Forwarded-Proto：https
+requestUri：/api/whoami　　observedAt：10:31:44
+发送 1 次请求　|　连续发送 6 次　|　清空记录
+
+UPSTREAM ROUND-ROBIN　轮询分配记录　默认轮询
+8080：1　|　8081：0　|　共 1 次
+#1 8080
+
+#　实例端口　realClientIp　remoteAddr（Nginx）　协议
+1　8080　172.30.250.1　172.30.250.10　https
+
+01 真实客户端 IP
+X-Real-IP 来自 Nginx 的 $remote_addr，不是 TCP 对端地址。
+02 两个后端实例
+同一个镜像按 SERVER_PORT 启动 8080 与 8081，默认 upstream 轮询。
+03 HTTPS 与压缩
+HTTP 301 → HTTPS 自签；gzip 压缩静态资源与 JSON 响应。
+
+Nginx → /api/ → upstream round-robin → Spring Boot 8080 / 8081
+Vue 3 + Vite · HTTPS 自签 · gzip · try_files

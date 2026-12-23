@@ -1,0 +1,45 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 663B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 524B 0.0s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/springboot-demo:1.0
+#3 DONE 0.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B 0.0s done
+#4 DONE 0.1s
+
+#5 [internal] load build context
+#5 transferring context: 64B 0.1s done
+#5 DONE 0.2s
+
+#6 [1/3] FROM docker.io/library/springboot-demo:1.0@sha256:730725db792cb6466e7e091957610b8e11dfde2d88fe207e3f3b36ba3a7ba70a
+#6 resolve docker.io/library/springboot-demo:1.0@sha256:730725db792cb6466e7e091957610b8e11dfde2d88fe207e3f3b36ba3a7ba70a 0.1s done
+#6 DONE 0.1s
+
+#7 [2/3] WORKDIR /app
+#7 CACHED
+
+#8 [3/3] COPY target/app.jar /app/app.jar
+#8 CACHED
+
+#9 exporting to image
+#9 exporting layers 0.0s done
+#9 exporting manifest sha256:6d4dcccb6fc5cab23ba5109848c6455af50309608370184ef0217c7766c7092b done
+#9 exporting config sha256:1011e37871b86f8e11273498c7fa0b10a497ec42d00691909b2d53142d1e1a21 done
+#9 exporting attestation manifest sha256:dd1cfcf443f80cc55fa8071f7d21be19c618ceae6c71263407c58dece9563153
+#9 exporting attestation manifest sha256:dd1cfcf443f80cc55fa8071f7d21be19c618ceae6c71263407c58dece9563153 0.1s done
+#9 exporting manifest list sha256:c85174366e2fbbe26fc6b5e1712e0f3a843c790865b25f4aaf9b48586f45212e
+#9 exporting manifest list sha256:c85174366e2fbbe26fc6b5e1712e0f3a843c790865b25f4aaf9b48586f45212e 0.1s done
+#9 naming to docker.io/library/nginx-proxy-lb-backend:20261223 0.0s done
+#9 unpacking to docker.io/library/nginx-proxy-lb-backend:20261223
+#9 unpacking to docker.io/library/nginx-proxy-lb-backend:20261223 0.5s done
+#9 DONE 0.8s
+
+#10 resolving provenance for metadata file
+#10 DONE 0.0s
+ nginx-proxy-lb-backend:20261223  Built

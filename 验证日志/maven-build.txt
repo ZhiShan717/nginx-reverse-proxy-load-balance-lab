@@ -1,0 +1,52 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------< com.example:nginx-proxy-load-balance-backend >------------
+[INFO] Building nginx-proxy-load-balance-backend 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ nginx-proxy-load-balance-backend ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ nginx-proxy-load-balance-backend ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ nginx-proxy-load-balance-backend ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 2 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ nginx-proxy-load-balance-backend ---
+[INFO] skip non existing resourceDirectory /mnt/c/Users/34639/Desktop/codework/Nginx反向代理与负载均衡作业/backend/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ nginx-proxy-load-balance-backend ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ nginx-proxy-load-balance-backend ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.example.nginxlab.InstanceControllerTest
+10:27:14.438 [main] INFO com.example.nginxlab.InstanceController -- WHOAMI instancePort=8080 realClientIp=null remoteAddr=127.0.0.1 xForwardedFor=null xForwardedProto=null uri=/api/whoami
+10:27:15.448 [main] INFO com.example.nginxlab.InstanceController -- WHOAMI instancePort=8081 realClientIp=172.30.250.50 remoteAddr=172.30.250.10 xForwardedFor=172.30.250.50 xForwardedProto=https uri=/api/whoami
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.944 s -- in com.example.nginxlab.InstanceControllerTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ nginx-proxy-load-balance-backend ---
+[INFO] Building jar: /mnt/c/Users/34639/Desktop/codework/Nginx反向代理与负载均衡作业/backend/target/app.jar
+[INFO] 
+[INFO] --- spring-boot:3.4.13:repackage (repackage) @ nginx-proxy-load-balance-backend ---
+[INFO] Replacing main artifact /mnt/c/Users/34639/Desktop/codework/Nginx反向代理与负载均衡作业/backend/target/app.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /mnt/c/Users/34639/Desktop/codework/Nginx反向代理与负载均衡作业/backend/target/app.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:52 min
+[INFO] Finished at: 2026-12-23T10:27:40+08:00
+[INFO] ------------------------------------------------------------------------

@@ -1,0 +1,5 @@
+NGINX_CONF=./nginx/nginx.conf
+ Container nginx-proxy-lb-nginx  Recreate
+ Container nginx-proxy-lb-nginx  Recreated
+ Container nginx-proxy-lb-nginx  Starting
+ Container nginx-proxy-lb-nginx  Started

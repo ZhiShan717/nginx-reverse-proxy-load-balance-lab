@@ -1,0 +1,68 @@
+name: nginx-proxy-lb-lab-20261223
+
+services:
+  backend-a:
+    image: nginx-proxy-lb-backend:20261223
+    build:
+      context: ./backend
+    container_name: nginx-proxy-lb-backend-a
+    environment:
+      SERVER_PORT: "8080"
+    ports:
+      - "127.0.0.1:8080:8080"
+    networks:
+      labnet:
+        ipv4_address: 172.30.250.11
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8080/api/health >/dev/null || exit 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+      start_period: 5s
+
+  backend-b:
+    image: nginx-proxy-lb-backend:20261223
+    container_name: nginx-proxy-lb-backend-b
+    environment:
+      SERVER_PORT: "8081"
+    ports:
+      - "127.0.0.1:8081:8081"
+    networks:
+      labnet:
+        ipv4_address: 172.30.250.12
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8081/api/health >/dev/null || exit 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+      start_period: 5s
+
+  nginx:
+    # cgr.dev/chainguard/nginx 公开构建，按 2026-12-23 实测拉取 digest 固定；nginx/1.31.11。
+    image: cgr.dev/chainguard/nginx@sha256:13fd3ad1723f630cf26fa617f87a690cd0e89d097b7bdf035dc3501d48c0906b
+    container_name: nginx-proxy-lb-nginx
+    depends_on:
+      backend-a:
+        condition: service_healthy
+      backend-b:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:18088:8080"
+      - "127.0.0.1:18443:8443"
+    environment:
+      NGINX_CONF: ${NGINX_CONF:-./nginx/nginx.conf}
+    volumes:
+      - ./vue-app/dist:/usr/share/nginx/html:ro
+      - ${NGINX_CONF:-./nginx/nginx.conf}:/etc/nginx/nginx.conf:ro
+      - ./nginx/certs:/etc/nginx/certs:ro
+    networks:
+      labnet:
+        ipv4_address: 172.30.250.10
+
+networks:
+  labnet:
+    name: nginx-proxy-lb-lab-20261223-net
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.250.0/24

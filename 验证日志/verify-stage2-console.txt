@@ -1,0 +1,6 @@
+[PASS] 题二：upstream 默认轮询，8 次连续 /api/whoami 依次命中 8080/8081 交替 :: 8080 → 8081 → 8080 → 8081 → 8080 → 8081 → 8080 → 8081
+[PASS] 题二：两个实例都实际收到 4 次请求，且响应均携带端口号 :: 8080×4 8081×4
+[PASS] 题二：轮询期间客户端 IP 头仍被转发，remoteAddr 始终为 Nginx 地址 :: realClientIp=172.30.250.1 remoteAddr=172.30.250.10
+
+RESULT: STAGE2 PASSED | passed=3 failed=0 requests=8
+EVIDENCE: 验证日志/verify-stage2.json

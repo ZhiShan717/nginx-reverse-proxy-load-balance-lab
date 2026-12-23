@@ -1,0 +1,14 @@
+
+> nginx-proxy-observer@1.0.0 build
+> vite build
+
+vite v8.4.4 building client environment for production...
+transforming...
+✓ 30 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.64 kB │ gzip:  0.45 kB
+dist/assets/index-D6G7rHMq.css   17.66 kB │ gzip:  4.71 kB
+dist/assets/index-BL16GPJt.js   105.38 kB │ gzip: 40.43 kB
+
+✓ built in 535ms

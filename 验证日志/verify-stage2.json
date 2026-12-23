@@ -1,0 +1,332 @@
+{
+  "phase": "stage2",
+  "startedAt": "2026-12-23T10:30:35+08:00",
+  "status": "passed",
+  "nginxIp": "172.30.250.10",
+  "finishedAt": "2026-12-23T10:30:35+08:00",
+  "passedChecks": 3,
+  "failedChecks": 0,
+  "checks": [
+    {
+      "name": "题二：upstream 默认轮询，8 次连续 /api/whoami 依次命中 8080/8081 交替",
+      "passed": true,
+      "detail": "8080 → 8081 → 8080 → 8081 → 8080 → 8081 → 8080 → 8081"
+    },
+    {
+      "name": "题二：两个实例都实际收到 4 次请求，且响应均携带端口号",
+      "passed": true,
+      "detail": "8080×4 8081×4"
+    },
+    {
+      "name": "题二：轮询期间客户端 IP 头仍被转发，remoteAddr 始终为 Nginx 地址",
+      "passed": true,
+      "detail": "realClientIp=172.30.250.1 remoteAddr=172.30.250.10"
+    }
+  ],
+  "requests": [
+    {
+      "seq": 1,
+      "group": "stage2-round-robin",
+      "scheme": "http",
+      "port": 18088,
+      "path": "/api/whoami?n=1",
+      "status": 200,
+      "reason": "",
+      "contentType": "application/json",
+      "headers": [
+        [
+          "Server",
+          "nginx/1.31.11"
+        ],
+        [
+          "Date",
+          "Wed, 23 Dec 2026 02:30:35 GMT"
+        ],
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Transfer-Encoding",
+          "chunked"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ]
+      ],
+      "rawBodyBytes": 209,
+      "rawBodySha256": "3d27d35014c60588e73abe98e700707ff0f0f08d7ffd9d680c628a657ab9b69b",
+      "decodedBodyBytes": 209,
+      "decodedBodySha256": "3d27d35014c60588e73abe98e700707ff0f0f08d7ffd9d680c628a657ab9b69b",
+      "gzipDecoded": false,
+      "decodedText": "{\"instancePort\":8080,\"realClientIp\":\"172.30.250.1\",\"remoteAddr\":\"172.30.250.10\",\"xForwardedFor\":\"172.30.250.1\",\"xForwardedProto\":\"http\",\"requestUri\":\"/api/whoami\",\"observedAt\":\"2026-12-23T02:30:35.365569464Z\"}"
+    },
+    {
+      "seq": 2,
+      "group": "stage2-round-robin",
+      "scheme": "http",
+      "port": 18088,
+      "path": "/api/whoami?n=2",
+      "status": 200,
+      "reason": "",
+      "contentType": "application/json",
+      "headers": [
+        [
+          "Server",
+          "nginx/1.31.11"
+        ],
+        [
+          "Date",
+          "Wed, 23 Dec 2026 02:30:35 GMT"
+        ],
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Transfer-Encoding",
+          "chunked"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ]
+      ],
+      "rawBodyBytes": 209,
+      "rawBodySha256": "05137b08ec4c0eafc2799ec18397f8345cbf54d73d0479ed505572148a47db14",
+      "decodedBodyBytes": 209,
+      "decodedBodySha256": "05137b08ec4c0eafc2799ec18397f8345cbf54d73d0479ed505572148a47db14",
+      "gzipDecoded": false,
+      "decodedText": "{\"instancePort\":8081,\"realClientIp\":\"172.30.250.1\",\"remoteAddr\":\"172.30.250.10\",\"xForwardedFor\":\"172.30.250.1\",\"xForwardedProto\":\"http\",\"requestUri\":\"/api/whoami\",\"observedAt\":\"2026-12-23T02:30:35.380532534Z\"}"
+    },
+    {
+      "seq": 3,
+      "group": "stage2-round-robin",
+      "scheme": "http",
+      "port": 18088,
+      "path": "/api/whoami?n=3",
+      "status": 200,
+      "reason": "",
+      "contentType": "application/json",
+      "headers": [
+        [
+          "Server",
+          "nginx/1.31.11"
+        ],
+        [
+          "Date",
+          "Wed, 23 Dec 2026 02:30:35 GMT"
+        ],
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Transfer-Encoding",
+          "chunked"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ]
+      ],
+      "rawBodyBytes": 209,
+      "rawBodySha256": "ddb6580cd68f04f69d75b558d4d5fd707bbcdf2557061e3f614912c74de4f8bd",
+      "decodedBodyBytes": 209,
+      "decodedBodySha256": "ddb6580cd68f04f69d75b558d4d5fd707bbcdf2557061e3f614912c74de4f8bd",
+      "gzipDecoded": false,
+      "decodedText": "{\"instancePort\":8080,\"realClientIp\":\"172.30.250.1\",\"remoteAddr\":\"172.30.250.10\",\"xForwardedFor\":\"172.30.250.1\",\"xForwardedProto\":\"http\",\"requestUri\":\"/api/whoami\",\"observedAt\":\"2026-12-23T02:30:35.387109610Z\"}"
+    },
+    {
+      "seq": 4,
+      "group": "stage2-round-robin",
+      "scheme": "http",
+      "port": 18088,
+      "path": "/api/whoami?n=4",
+      "status": 200,
+      "reason": "",
+      "contentType": "application/json",
+      "headers": [
+        [
+          "Server",
+          "nginx/1.31.11"
+        ],
+        [
+          "Date",
+          "Wed, 23 Dec 2026 02:30:35 GMT"
+        ],
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Transfer-Encoding",
+          "chunked"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ]
+      ],
+      "rawBodyBytes": 209,
+      "rawBodySha256": "f4a8b260cea527a493036773f5f08cf63be6c013dfc9ab4738eacb7b92c63297",
+      "decodedBodyBytes": 209,
+      "decodedBodySha256": "f4a8b260cea527a493036773f5f08cf63be6c013dfc9ab4738eacb7b92c63297",
+      "gzipDecoded": false,
+      "decodedText": "{\"instancePort\":8081,\"realClientIp\":\"172.30.250.1\",\"remoteAddr\":\"172.30.250.10\",\"xForwardedFor\":\"172.30.250.1\",\"xForwardedProto\":\"http\",\"requestUri\":\"/api/whoami\",\"observedAt\":\"2026-12-23T02:30:35.392444653Z\"}"
+    },
+    {
+      "seq": 5,
+      "group": "stage2-round-robin",
+      "scheme": "http",
+      "port": 18088,
+      "path": "/api/whoami?n=5",
+      "status": 200,
+      "reason": "",
+      "contentType": "application/json",
+      "headers": [
+        [
+          "Server",
+          "nginx/1.31.11"
+        ],
+        [
+          "Date",
+          "Wed, 23 Dec 2026 02:30:35 GMT"
+        ],
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Transfer-Encoding",
+          "chunked"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ]
+      ],
+      "rawBodyBytes": 209,
+      "rawBodySha256": "815e46033c73dce151006767685c79a8e8cf66cbdf21b7e44e87e0703c6054e3",
+      "decodedBodyBytes": 209,
+      "decodedBodySha256": "815e46033c73dce151006767685c79a8e8cf66cbdf21b7e44e87e0703c6054e3",
+      "gzipDecoded": false,
+      "decodedText": "{\"instancePort\":8080,\"realClientIp\":\"172.30.250.1\",\"remoteAddr\":\"172.30.250.10\",\"xForwardedFor\":\"172.30.250.1\",\"xForwardedProto\":\"http\",\"requestUri\":\"/api/whoami\",\"observedAt\":\"2026-12-23T02:30:35.397944212Z\"}"
+    },
+    {
+      "seq": 6,
+      "group": "stage2-round-robin",
+      "scheme": "http",
+      "port": 18088,
+      "path": "/api/whoami?n=6",
+      "status": 200,
+      "reason": "",
+      "contentType": "application/json",
+      "headers": [
+        [
+          "Server",
+          "nginx/1.31.11"
+        ],
+        [
+          "Date",
+          "Wed, 23 Dec 2026 02:30:35 GMT"
+        ],
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Transfer-Encoding",
+          "chunked"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ]
+      ],
+      "rawBodyBytes": 209,
+      "rawBodySha256": "d53e5b9ba9a25055f46aa370d8e5d834e6a184641b1b5894bd695e3792e118b5",
+      "decodedBodyBytes": 209,
+      "decodedBodySha256": "d53e5b9ba9a25055f46aa370d8e5d834e6a184641b1b5894bd695e3792e118b5",
+      "gzipDecoded": false,
+      "decodedText": "{\"instancePort\":8081,\"realClientIp\":\"172.30.250.1\",\"remoteAddr\":\"172.30.250.10\",\"xForwardedFor\":\"172.30.250.1\",\"xForwardedProto\":\"http\",\"requestUri\":\"/api/whoami\",\"observedAt\":\"2026-12-23T02:30:35.402660845Z\"}"
+    },
+    {
+      "seq": 7,
+      "group": "stage2-round-robin",
+      "scheme": "http",
+      "port": 18088,
+      "path": "/api/whoami?n=7",
+      "status": 200,
+      "reason": "",
+      "contentType": "application/json",
+      "headers": [
+        [
+          "Server",
+          "nginx/1.31.11"
+        ],
+        [
+          "Date",
+          "Wed, 23 Dec 2026 02:30:35 GMT"
+        ],
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Transfer-Encoding",
+          "chunked"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ]
+      ],
+      "rawBodyBytes": 209,
+      "rawBodySha256": "bf65051d91fea8d7b34ef08891fbc319bf12ad67af391ccdf5de75dd5b81da40",
+      "decodedBodyBytes": 209,
+      "decodedBodySha256": "bf65051d91fea8d7b34ef08891fbc319bf12ad67af391ccdf5de75dd5b81da40",
+      "gzipDecoded": false,
+      "decodedText": "{\"instancePort\":8080,\"realClientIp\":\"172.30.250.1\",\"remoteAddr\":\"172.30.250.10\",\"xForwardedFor\":\"172.30.250.1\",\"xForwardedProto\":\"http\",\"requestUri\":\"/api/whoami\",\"observedAt\":\"2026-12-23T02:30:35.406915953Z\"}"
+    },
+    {
+      "seq": 8,
+      "group": "stage2-round-robin",
+      "scheme": "http",
+      "port": 18088,
+      "path": "/api/whoami?n=8",
+      "status": 200,
+      "reason": "",
+      "contentType": "application/json",
+      "headers": [
+        [
+          "Server",
+          "nginx/1.31.11"
+        ],
+        [
+          "Date",
+          "Wed, 23 Dec 2026 02:30:35 GMT"
+        ],
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "Transfer-Encoding",
+          "chunked"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ]
+      ],
+      "rawBodyBytes": 209,
+      "rawBodySha256": "78d0466917aebfd4a93efdc15840f0822f62748a8da9379f6bb87bd3ede63728",
+      "decodedBodyBytes": 209,
+      "decodedBodySha256": "78d0466917aebfd4a93efdc15840f0822f62748a8da9379f6bb87bd3ede63728",
+      "gzipDecoded": false,
+      "decodedText": "{\"instancePort\":8081,\"realClientIp\":\"172.30.250.1\",\"remoteAddr\":\"172.30.250.10\",\"xForwardedFor\":\"172.30.250.1\",\"xForwardedProto\":\"http\",\"requestUri\":\"/api/whoami\",\"observedAt\":\"2026-12-23T02:30:35.411167532Z\"}"
+    }
+  ]
+}

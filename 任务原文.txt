@@ -1,0 +1,3 @@
+1.配置 Nginx 反向代理： / 提供 Vue 静态资源（try_files）， /api/ 反代到后端 8080 并正确传递真实客户端 IP（proxy_set_header）。在后端打印拿到的 IP 验证不是 Nginx 的 IP。提交 Git。
+
+2.配置负载均衡：启动后端两个实例（8080/8081），用 upstream 做轮询，访问多次观察请求被分到不同实例（在后端返回里带上端口号）；再加上 gzip 和 HTTP→HTTPS 跳转（可用自签证书）。提交 Git。

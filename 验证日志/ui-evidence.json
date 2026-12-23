@@ -1,0 +1,194 @@
+{
+  "capturedAt": "2026-12-23T02:31:44.625Z",
+  "browser": "Microsoft Edge headless via playwright-core",
+  "viewport": {
+    "width": 1600,
+    "height": 1000
+  },
+  "ignoreHTTPSErrors": true,
+  "finalUrl": "https://localhost:18443/",
+  "steps": {
+    "initial": {
+      "httpStatus": 200,
+      "server": "nginx/1.31.11",
+      "contentType": "text/html",
+      "location": "https://localhost:18443/",
+      "protocol": "https:",
+      "title": "Nginx 观测台 · 反向代理与负载均衡",
+      "latestPort": "8080",
+      "latestRealIp": "172.30.250.1",
+      "latestRemoteAddr": "172.30.250.10",
+      "seqChips": [
+        "8080"
+      ],
+      "totalText": "8080 1 8081 0 共 1 次",
+      "bodyText": "N\nNginx 观测台\nREVERSE PROXY · LOAD BALANCE · TLS\n请求观测台\n代理拓扑\n验证指南\n当前入口\nhttps://localhost:18443\nOBSERVE THE REQUEST PATH\n每个请求，\n落在哪台后端？\n\n浏览器只访问 Nginx 的同一个 HTTPS 入口：/ 提供 Vue 静态资源， /api/ 按默认轮询交给 8080 / 8081。 点一次按钮，查看真实客户端 IP、后端 TCP 对端与实例端口。\n\ntry_files SPA\nproxy_set_header\nround-robin\ngzip\nHTTP → HTTPS\n看代理拓扑 ↗\n打开验证指南 →\nnginx.conf · 关键片段\nfinal\nupstream backend_pool {\n  server backend-a:8080;\n  server backend-b:8081;\n}\n\nlocation /api/ {\n  proxy_pass http://backend_pool;\n  proxy_set_header X-Real-IP $remote_addr;\n  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n}\nHTTPS 终端 · HTTP 301 强制跳转 · gzip on\nLIVE BACKEND RESPONSE\n最近一次 GET /api/whoami\nHTTP 200\ninstancePort\n8080\nSpring Boot 实例\nrealClientIp X-Real-IP\n172.30.250.1\nNginx 通过 proxy_set_header 写入的客户端地址\nremoteAddr TCP peer\n172.30.250.10\n后端直接看到的连接对端：Nginx 容器 IP\nX-Forwarded-For\n172.30.250.1\nX-Forwarded-Proto\nhttps\nrequestUri\n/api/whoami\nobservedAt\n10:31:44\n发送 1 次请求\n连续发送 6 次\n清空记录\nUPSTREAM ROUND-ROBIN\n轮询分配记录\n默认轮询\n8080\n1\n8081\n0\n共\n1\n次\n#1\n8080\n#\t实例端口\trealClientIp\tremoteAddr（Nginx）\t协议\n1\t8080\t172.30.250.1\t172.30.250.10\thttps\n01\n\n真实客户端 IP\nX-Real-IP 来自 Nginx 的 $remote_addr，不是 TCP 对端地址。\n\n02\n\n两个后端实例\n同一个镜像按 SERVER_PORT 启动 8080 与 8081，默认 upstream 轮询。\n\n03\n\nHTTPS 与压缩\nHTTP 301 → HTTPS 自签；gzip 压缩静态资源与 JSON 响应。\n\nNginx → /api/ → upstream round-robin → Spring Boot 8080 / 8081\nVue 3 + Vite · HTTPS 自签 · gzip · try_files",
+      "scrollHeight": 1000
+    },
+    "afterBurst": {
+      "location": "https://localhost:18443/",
+      "protocol": "https:",
+      "title": "Nginx 观测台 · 反向代理与负载均衡",
+      "latestPort": "8081",
+      "latestRealIp": "172.30.250.1",
+      "latestRemoteAddr": "172.30.250.10",
+      "seqChips": [
+        "8080",
+        "8081",
+        "8080",
+        "8081",
+        "8080",
+        "8081",
+        "8080",
+        "8081"
+      ],
+      "totalText": "8080 4 8081 4 共 8 次",
+      "bodyText": "N\nNginx 观测台\nREVERSE PROXY · LOAD BALANCE · TLS\n请求观测台\n代理拓扑\n验证指南\n当前入口\nhttps://localhost:18443\nOBSERVE THE REQUEST PATH\n每个请求，\n落在哪台后端？\n\n浏览器只访问 Nginx 的同一个 HTTPS 入口：/ 提供 Vue 静态资源， /api/ 按默认轮询交给 8080 / 8081。 点一次按钮，查看真实客户端 IP、后端 TCP 对端与实例端口。\n\ntry_files SPA\nproxy_set_header\nround-robin\ngzip\nHTTP → HTTPS\n看代理拓扑 ↗\n打开验证指南 →\nnginx.conf · 关键片段\nfinal\nupstream backend_pool {\n  server backend-a:8080;\n  server backend-b:8081;\n}\n\nlocation /api/ {\n  proxy_pass http://backend_pool;\n  proxy_set_header X-Real-IP $remote_addr;\n  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n}\nHTTPS 终端 · HTTP 301 强制跳转 · gzip on\nLIVE BACKEND RESPONSE\n最近一次 GET /api/whoami\nHTTP 200\ninstancePort\n8081\nSpring Boot 实例\nrealClientIp X-Real-IP\n172.30.250.1\nNginx 通过 proxy_set_header 写入的客户端地址\nremoteAddr TCP peer\n172.30.250.10\n后端直接看到的连接对端：Nginx 容器 IP\nX-Forwarded-For\n172.30.250.1\nX-Forwarded-Proto\nhttps\nrequestUri\n/api/whoami\nobservedAt\n10:31:46\n发送 1 次请求\n连续发送 6 次\n清空记录\nUPSTREAM ROUND-ROBIN\n轮询分配记录\n默认轮询\n8080\n4\n8081\n4\n共\n8\n次\n#1\n8080\n#2\n8081\n#3\n8080\n#4\n8081\n#5\n8080\n#6\n8081\n#7\n8080\n#8\n8081\n#\t实例端口\trealClientIp\tremoteAddr（Nginx）\t协议\n1\t8080\t172.30.250.1\t172.30.250.10\thttps\n2\t8081\t172.30.250.1\t172.30.250.10\thttps\n3\t8080\t172.30.250.1\t172.30.250.10\thttps\n4\t8081\t172.30.250.1\t172.30.250.10\thttps\n5\t8080\t172.30.250.1\t172.30.250.10\thttps\n6\t8081\t172.30.250.1\t172.30.250.10\thttps\n7\t8080\t172.30.250.1\t172.30.250.10\thttps\n8\t8081\t172.30.250.1\t172.30.250.10\thttps\n01\n\n真实客户端 IP\nX-Real-IP 来自 Nginx 的 $remote_addr，不是 TCP 对端地址。\n\n02\n\n两个后端实例\n同一个镜像按 SERVER_PORT 启动 8080 与 8081，默认 upstream 轮询。\n\n03\n\nHTTPS 与压缩\nHTTP 301 → HTTPS 自签；gzip 压缩静态资源与 JSON 响应。\n\nNginx → /api/ → upstream round-robin → Spring Boot 8080 / 8081\nVue 3 + Vite · HTTPS 自签 · gzip · try_files",
+      "scrollHeight": 1000
+    },
+    "httpNavigation": {
+      "finalUrl": "https://localhost:18443/topology?from=http",
+      "title": "代理拓扑 · Nginx 观测台",
+      "redirectedResponses": [
+        {
+          "url": "http://localhost:18088/topology?from=http",
+          "status": 301,
+          "location": "https://localhost:18443/topology?from=http"
+        }
+      ],
+      "heading": "一个入口，两条去向。"
+    }
+  },
+  "apiResponses": [
+    {
+      "url": "https://localhost:18443/api/whoami",
+      "status": 200,
+      "server": "nginx/1.31.11",
+      "contentEncoding": "gzip",
+      "vary": "Accept-Encoding",
+      "body": {
+        "instancePort": 8080,
+        "realClientIp": "172.30.250.1",
+        "remoteAddr": "172.30.250.10",
+        "xForwardedFor": "172.30.250.1",
+        "xForwardedProto": "https",
+        "requestUri": "/api/whoami",
+        "observedAt": "2026-12-23T02:31:44.840696119Z"
+      }
+    },
+    {
+      "url": "https://localhost:18443/api/whoami",
+      "status": 200,
+      "server": "nginx/1.31.11",
+      "contentEncoding": "gzip",
+      "vary": "Accept-Encoding",
+      "body": {
+        "instancePort": 8081,
+        "realClientIp": "172.30.250.1",
+        "remoteAddr": "172.30.250.10",
+        "xForwardedFor": "172.30.250.1",
+        "xForwardedProto": "https",
+        "requestUri": "/api/whoami",
+        "observedAt": "2026-12-23T02:31:46.411228909Z"
+      }
+    },
+    {
+      "url": "https://localhost:18443/api/whoami",
+      "status": 200,
+      "server": "nginx/1.31.11",
+      "contentEncoding": "gzip",
+      "vary": "Accept-Encoding",
+      "body": {
+        "instancePort": 8080,
+        "realClientIp": "172.30.250.1",
+        "remoteAddr": "172.30.250.10",
+        "xForwardedFor": "172.30.250.1",
+        "xForwardedProto": "https",
+        "requestUri": "/api/whoami",
+        "observedAt": "2026-12-23T02:31:46.499356454Z"
+      }
+    },
+    {
+      "url": "https://localhost:18443/api/whoami",
+      "status": 200,
+      "server": "nginx/1.31.11",
+      "contentEncoding": "gzip",
+      "vary": "Accept-Encoding",
+      "body": {
+        "instancePort": 8081,
+        "realClientIp": "172.30.250.1",
+        "remoteAddr": "172.30.250.10",
+        "xForwardedFor": "172.30.250.1",
+        "xForwardedProto": "https",
+        "requestUri": "/api/whoami",
+        "observedAt": "2026-12-23T02:31:46.580944428Z"
+      }
+    },
+    {
+      "url": "https://localhost:18443/api/whoami",
+      "status": 200,
+      "server": "nginx/1.31.11",
+      "contentEncoding": "gzip",
+      "vary": "Accept-Encoding",
+      "body": {
+        "instancePort": 8080,
+        "realClientIp": "172.30.250.1",
+        "remoteAddr": "172.30.250.10",
+        "xForwardedFor": "172.30.250.1",
+        "xForwardedProto": "https",
+        "requestUri": "/api/whoami",
+        "observedAt": "2026-12-23T02:31:46.659414335Z"
+      }
+    },
+    {
+      "url": "https://localhost:18443/api/whoami",
+      "status": 200,
+      "server": "nginx/1.31.11",
+      "contentEncoding": "gzip",
+      "vary": "Accept-Encoding",
+      "body": {
+        "instancePort": 8081,
+        "realClientIp": "172.30.250.1",
+        "remoteAddr": "172.30.250.10",
+        "xForwardedFor": "172.30.250.1",
+        "xForwardedProto": "https",
+        "requestUri": "/api/whoami",
+        "observedAt": "2026-12-23T02:31:46.736698243Z"
+      }
+    },
+    {
+      "url": "https://localhost:18443/api/whoami",
+      "status": 200,
+      "server": "nginx/1.31.11",
+      "contentEncoding": "gzip",
+      "vary": "Accept-Encoding",
+      "body": {
+        "instancePort": 8080,
+        "realClientIp": "172.30.250.1",
+        "remoteAddr": "172.30.250.10",
+        "xForwardedFor": "172.30.250.1",
+        "xForwardedProto": "https",
+        "requestUri": "/api/whoami",
+        "observedAt": "2026-12-23T02:31:46.811717882Z"
+      }
+    },
+    {
+      "url": "https://localhost:18443/api/whoami",
+      "status": 200,
+      "server": "nginx/1.31.11",
+      "contentEncoding": "gzip",
+      "vary": "Accept-Encoding",
+      "body": {
+        "instancePort": 8081,
+        "realClientIp": "172.30.250.1",
+        "remoteAddr": "172.30.250.10",
+        "xForwardedFor": "172.30.250.1",
+        "xForwardedProto": "https",
+        "requestUri": "/api/whoami",
+        "observedAt": "2026-12-23T02:31:46.895048790Z"
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": []
+}

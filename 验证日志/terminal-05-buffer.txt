@@ -1,0 +1,13 @@
+[PASS] 题二：HTTP 访问返回 301，并跳转到 HTTPS 的同一路径（保留查询串） :: status=301 Location=https://127.0.0.1:18443/topology?from=http
+[PASS] 题二：HTTPS 首页 200，自签证书下返回 Vue index.html :: status=200 bytes=647 server=nginx/1.31.11
+[PASS] 最终：HTTPS 下 /topology 经 try_files 回退到同一 index.html :: status=200 sameHash=True
+[PASS] 题二 gzip：HTTPS 静态 JS 返回 Content-Encoding: gzip + Vary: Accept-Encoding，解压后与原文一致 :: identity=105388 gzip=39829 → 62.2% smaller
+[PASS] 题二 gzip：HTTPS 静态 CSS 也以 gzip 返回，解压后与原文一致 :: identity=17664 gzip=4678
+[PASS] 最终：HTTPS 下的 /api/ 仍使用 upstream 轮询，8 次在 8080/8081 间逐次交替 :: 8080 → 8081 → 8080 → 8081 → 8080 → 8081 → 8080 → 8081
+[PASS] 最终：HTTPS API 的 JSON 响应被 gzip 压缩（Content-Encoding: gzip），解码可用 :: gzip=171 identity=210 header=gzip
+[PASS] 最终：每个 HTTPS API 响应仍带正确代理头（X-Forwarded-Proto=https），IP 头不等于 Nginx IP :: realClientIp=172.30.250.1 remoteAddr=172.30.250.10 proto=https
+[PASS] 最终：API gzip 响应带 Vary: Accept-Encoding :: Vary=Accept-Encoding
+
+RESULT: FINAL PASSED | passed=9 failed=0 requests=15
+EVIDENCE: 验证日志/verify-final.json
+PS C:\\Users\\34639>

@@ -1,0 +1,73 @@
+Nginx 反向代理与负载均衡作业 · 提交说明
+========================================
+实验日期：2026-12-23
+Git 仓库：https://github.com/ZhiShan717/nginx-reverse-proxy-load-balance-lab
+分支：main
+
+一、任务与提交框对应关系
+
+提交框1：Nginx 反向代理与真实客户端 IP
+  截图/提交框1_Nginx反向代理与真实IP/
+    01_Nginx反向代理_真实IP对照.png
+      HTTPS 首页（Edge 真实页面）；/api/whoami 返回 instancePort=8080；
+      realClientIp=172.30.250.1，remoteAddr=172.30.250.10；
+      同时显示 X-Forwarded-For、X-Forwarded-Proto=https、请求记录。
+    02_后端日志_真实客户端IP.png
+      Windows Terminal 中查看真实 docker logs 的 WHOAMI 行：
+      受控客户端 172.30.250.50 → 后端 realClientIp=172.30.250.50，remoteAddr=172.30.250.10；
+      浏览器请求 → realClientIp=172.30.250.1，remoteAddr=172.30.250.10；
+      后端 8080 与 8081 均有日志，证明真实客户端 IP 不是 Nginx 的 IP。
+  每张 PNG 同目录有同名“-截图文字.txt”。
+
+提交框2：负载均衡、gzip 与 HTTP→HTTPS
+  截图/提交框2_负载均衡与gzip_HTTPS/
+    03_轮询负载均衡_8次交替.png
+      HTTPS 页面连续 8 次请求后，端口序列：
+      8080 → 8081 → 8080 → 8081 → 8080 → 8081 → 8080 → 8081；
+      8080×4、8081×4，页面表格列出每次的端口、realClientIp、remoteAddr、协议。
+    04_HTTP跳转HTTPS与gzip响应.png
+      curl 真实响应头：
+      HTTP 访问 /topology?from=http → HTTP/1.1 301，Location: https://127.0.0.1:18443/topology?from=http；
+      HTTPS /api/whoami 与 /assets/index-BL16GPJt.js 均 Content-Encoding: gzip、Vary: Accept-Encoding。
+    05_最终端到端验证_PASS.png
+      scripts/verify_lab.py --phase final 真实终端输出：
+      9/9 checks PASSED；包含 301、HTTPS 200、try_files、JS/CSS/API gzip、8 次轮询、IP 头检查。
+  每张 PNG 同目录有同名“-截图文字.txt”。
+
+二、关键证据文件
+
+验证日志/verify-stage1.json      阶段一自动化验证：6/6 PASSED（单后端 8080 反代、try_files、IP 头）
+验证日志/verify-stage2.json      阶段二自动化验证：3/3 PASSED（upstream 轮询两实例、8 次端口交替）
+验证日志/verify-final.json       最终自动化验证：9/9 PASSED（gzip、HTTPS、301、轮询、IP 头）
+验证日志/verify-*-console.txt    对应阶段的真实终端输出
+验证日志/backend-whoami.log      两后端完整原始 WHOAMI 日志（含 timestamp、端口、IP）
+验证日志/network-ips.txt         网络 IP：Nginx .10、backend-a .11、backend-b .12、受控客户端 .50
+验证日志/client-172.30.250.50-whoami.json  受控客户端请求的真实 JSON 响应
+验证日志/ui-evidence.json        Edge 页面 initial/burst 状态、8 个 /api/whoami 响应、301 导航记录
+验证日志/dom-home-initial.txt    首页初始 innerText 原始采样
+验证日志/dom-home-burst.txt      8 次请求后的 innerText 原始采样
+验证日志/runtime-info.txt        系统、Docker、Java、Maven、Node、Nginx 版本与镜像 ID
+验证日志/tls-certificate.txt     自签证书 subject、有效期、SAN 与 SHA256 指纹
+验证日志/maven-build.txt         Maven 构建与 3 个单元测试输出（BUILD SUCCESS）
+验证日志/vite-build.txt          Vue Vite 构建输出
+验证日志/terminal-*-buffer.txt   终端截图可见文本的辅助转录
+
+三、源码与配置
+
+backend/                         Spring Boot 3.4.13 / Java 21 后端（InstanceController 等）
+vue-app/                         Vue 3 + Vite 观测页面；vue-app/dist 是本次实测构建产物
+nginx/nginx.stage1-proxy.conf    题一：单后端 8080 + try_files + proxy_set_header
+nginx/nginx.stage2-round-robin.conf  题二：upstream 8080/8081 默认轮询（HTTP）
+nginx/nginx.conf                 最终：upstream + gzip + HTTP→HTTPS + 自签 TLS
+nginx/certs/lab.crt / lab.key    仅本机实验自签证书（CN=localhost，SAN localhost/127.0.0.1）
+docker-compose.yml               两个后端 + Nginx；固定网络 172.30.250.0/24
+scripts/switch-nginx.sh          stage1 / stage2 / final 配置切换脚本
+scripts/verify_lab.py            阶段化真实 HTTP(S) 验证与 JSON 证据生成
+README.md                        实现说明、端口、复现步骤、设计注意事项
+Nginx反向代理与负载均衡实验报告.docx  整体 Word 报告（13 页，含核心源码与截图文字）
+任务原文.txt / 任务原文.png      用户题目文字与原图
+
+四、按用户要求
+
+本次不生成 ZIP 文件；最终交付物保留在本地任务目录并提交至 Git 仓库。
+最终提交哈希、远端核验记录与工作区干净状态见“提交记录.txt”（不纳入 Git 提交）。

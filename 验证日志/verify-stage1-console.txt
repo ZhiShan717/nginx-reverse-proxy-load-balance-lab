@@ -1,0 +1,9 @@
+[PASS] 题一：Nginx 的 / 返回 Vue 构建的 index.html（HTTP 200） :: status=200 bytes=647
+[PASS] 题一：try_files 将 /topology 回退到同一 index.html :: status=200 sameHash=True
+[PASS] 题一：/api/whoami 经 Nginx 到后端，返回 instancePort=8080 与 HTTP 200 :: instancePort=8080
+[PASS] 题一：后端拿到的 realClientIp（X-Real-IP）存在，且不等于 remoteAddr（Nginx 容器 IP） :: realClientIp=172.30.250.1 remoteAddr=172.30.250.10 nginxIp=172.30.250.10
+[PASS] 题一：X-Forwarded-For 与 X-Forwarded-Proto 均由 proxy_set_header 传入 :: X-Forwarded-For=172.30.250.1 X-Forwarded-Proto=http
+[PASS] 题一对照：直连后端 8080 时没有 X-Real-IP（realClientIp=null），remoteAddr 为直连来源 :: realClientIp=None remoteAddr=172.30.250.1
+
+RESULT: STAGE1 PASSED | passed=6 failed=0 requests=4
+EVIDENCE: 验证日志/verify-stage1.json

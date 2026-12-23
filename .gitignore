@@ -1,0 +1,7 @@
+/.runtime/
+/backend/target/
+/vue-app/node_modules/
+__pycache__/
+*.pyc
+/提交记录.txt
+~$*

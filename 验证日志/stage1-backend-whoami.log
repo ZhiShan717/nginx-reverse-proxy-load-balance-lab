@@ -1,0 +1,5 @@
+﻿2026-12-23 02:28:40.695 INFO  [http-nio-0.0.0.0-8080-exec-7] c.e.nginxlab.InstanceController - WHOAMI instancePort=8080 realClientIp=172.30.250.1 remoteAddr=172.30.250.10 xForwardedFor=172.30.250.1 xForwardedProto=http uri=/api/whoami
+2026-12-23 02:28:40.950 INFO  [http-nio-0.0.0.0-8080-exec-8] c.e.nginxlab.InstanceController - WHOAMI instancePort=8080 realClientIp=null remoteAddr=172.30.250.1 xForwardedFor=null xForwardedProto=null uri=/api/whoami
+2026-12-23 02:29:08.322 INFO  [http-nio-0.0.0.0-8080-exec-3] c.e.nginxlab.InstanceController - WHOAMI instancePort=8080 realClientIp=172.30.250.1 remoteAddr=172.30.250.10 xForwardedFor=172.30.250.1 xForwardedProto=http uri=/api/whoami
+2026-12-23 02:29:55.485 INFO  [http-nio-0.0.0.0-8080-exec-4] c.e.nginxlab.InstanceController - WHOAMI instancePort=8080 realClientIp=172.30.250.1 remoteAddr=172.30.250.10 xForwardedFor=172.30.250.1 xForwardedProto=http uri=/api/whoami
+2026-12-23 02:29:55.491 INFO  [http-nio-0.0.0.0-8080-exec-6] c.e.nginxlab.InstanceController - WHOAMI instancePort=8080 realClientIp=null remoteAddr=172.30.250.1 xForwardedFor=null xForwardedProto=null uri=/api/whoami

@@ -1,0 +1,20 @@
+【来源】04_HTTP跳转HTTPS与gzip响应.png
+终端仅筛选显示与任务相关的真实响应头（curl -D - 后 grep）；未修改字段值。
+
+=== http://127.0.0.1:18088/topology?from=http : expect 301 ===
+HTTP/1.1 301 Moved Permanently
+Server: nginx/1.31.11
+Content-Type: text/html
+Location: https://127.0.0.1:18443/topology?from=http
+=== https://127.0.0.1:18443/api/whoami : Accept-Encoding gzip ===
+HTTP/2 200
+server: nginx/1.31.11
+content-type: application/json
+vary: Accept-Encoding
+content-encoding: gzip
+=== https://127.0.0.1:18443/assets/index-BL16GPJt.js : Accept-Encoding gzip ===
+HTTP/2 200
+content-type: application/javascript
+vary: Accept-Encoding
+content-encoding: gzip
+PS C:\\Users\\34639>
